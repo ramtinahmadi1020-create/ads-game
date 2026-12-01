@@ -14,7 +14,7 @@ The whole app (frontend + backend + D1 database) is a **single Worker** that
 also serves the built React app via Workers Static Assets — so it deploys in
 one click.
 
-[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/ramtinahmadi1020-creat/ads-game)
+[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/ramtinahmadi1020-create/ads-game)
 
 > Replace `USERNAME/REPOSITORY` above with your GitHub repo path, then click.
 
