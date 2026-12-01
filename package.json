@@ -1,0 +1,17 @@
+{
+  "name": "watch-ads-earn",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Watch Ads & Earn — single Cloudflare Worker (API + D1 + static React app)",
+  "scripts": {
+    "build": "cd frontend && npm install && npm run build",
+    "dev": "npm run build && wrangler dev",
+    "deploy": "npm run build && wrangler deploy",
+    "db:init": "wrangler d1 execute watch_ads_earn --file=./schema.sql",
+    "db:init:remote": "wrangler d1 execute watch_ads_earn --remote --file=./schema.sql",
+    "tail": "wrangler tail"
+  },
+  "devDependencies": {
+    "wrangler": "^3.78.0"
+  }
+}

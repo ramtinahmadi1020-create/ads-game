@@ -1,0 +1,38 @@
+# wrangler.toml — "Watch Ads & Earn" (single Worker: API + D1 + static SPA)
+# Docs: https://developers.cloudflare.com/workers/wrangler/configuration/
+
+name = "watch-ads-earn"
+main = "worker.js"
+compatibility_date = "2025-09-01"
+
+# ---- Static Assets: serve the built React app from ./frontend/dist ----------
+# The Worker runs FIRST (run_worker_first) and handles /api/*; every other
+# route falls through to env.ASSETS with single-page-application fallback.
+# `npm run build` produces frontend/dist before deploy.
+[assets]
+directory = "./frontend/dist"
+binding = "ASSETS"
+not_found_handling = "single-page-application"
+run_worker_first = true
+
+# ---- D1 binding -------------------------------------------------------------
+# Create the DB first:
+#   npx wrangler d1 create watch_ads_earn
+# (or let the "Deploy to Cloudflare" button provision it interactively),
+# then paste the returned database_id below.
+[[d1_databases]]
+binding = "DB"
+database_name = "watch_ads_earn"
+database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"
+
+# ---- Public vars (non-secret) ----------------------------------------------
+# Secrets (GOOGLE_CLIENT_SECRET, JWT_SECRET, ADMIN_PASSWORD) are set with:
+#   npx wrangler secret put GOOGLE_CLIENT_SECRET
+#   npx wrangler secret put JWT_SECRET
+#   npx wrangler secret put ADMIN_PASSWORD
+[vars]
+GOOGLE_CLIENT_ID = "REPLACE_WITH_GOOGLE_CLIENT_ID"
+
+# ---- Local dev --------------------------------------------------------------
+# `npm run dev` builds the frontend then runs `wrangler dev`.
+# Local secrets go in .dev.vars (gitignored).
