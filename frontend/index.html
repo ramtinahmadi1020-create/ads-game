@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>تماشای تبلیغ و کسب درآمد</title>
+    <meta name="description" content="با تماشای ویدیو تبلیغاتی Tapsell، ۵۰٪ درآمد به کیف پول شما اضافه می‌شود." />
+
+    <!-- Vazirmatn (Persian) font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!--
+      Tapsell Web SDK loader (Mediaad).
+      Replace VITE_TAPSELL_DOMAIN at build, or set data-domain here once known.
+      See https://developer.tapsell.ir/fa/docs/web-sdk/loader/
+      The SDK fills <div id="mediaad-*"> slots; our tapsell.js wraps a
+      rewarded-video flow on top of it (with an optional simulation fallback).
+    -->
+    <script type="text/javascript">
+      (function () {
+        var domain = '__TAPSELL_DOMAIN__'; // replaced at runtime by src/tapsell.js when empty
+        if (domain && domain !== '__TAPSELL_DOMAIN__') {
+          var head = document.getElementsByTagName('head')[0];
+          var s = document.createElement('script');
+          s.type = 'text/javascript';
+          s.async = true;
+          s.src = 'https://s1.mediaad.org/serve/' + domain + '/loader.js';
+          head.appendChild(s);
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
